@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADECRAFT — Institutional Market Discipline & Live Execution</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F7F5F0;
+      --bg-card: #EFECE4;
+      --green-primary: #0F3D2E;
+      --green-hover: #0A291F;
+      --green-muted: rgba(15, 61, 46, 0.72);
+      --border-hairline: rgba(15, 61, 46, 0.18);
+      --border-strong: rgba(15, 61, 46, 0.45);
+      --gold-accent: #9A7B3E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--green-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 3rem 1.25rem 4.5rem;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Header & Monogram */
+    header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .monogram-wrap {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 2.85rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--green-primary);
+      margin-bottom: 0.75rem;
+      padding-left: 0.24em; /* balances letter-spacing centering */
+    }
+
+    .brand-divider {
+      width: 48px;
+      height: 1px;
+      background-color: var(--border-strong);
+      margin: 0 auto 1.15rem;
+    }
+
+    .brand-subtitle {
+      font-size: 0.95rem;
+      color: var(--green-muted);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      padding: 2.25rem 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card.featured {
+      background-color: var(--green-primary);
+      color: var(--bg-cream);
+      border-color: var(--green-primary);
+    }
+
+    .card-eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      color: var(--green-muted);
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card.featured .card-eyebrow {
+      color: rgba(247, 245, 240, 0.72);
+    }
+
+    .card-tag {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid var(--border-hairline);
+      letter-spacing: 0.1em;
+    }
+
+    .card.featured .card-tag {
+      border-color: rgba(247, 245, 240, 0.3);
+      color: var(--bg-cream);
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-platform {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--green-muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .card.featured .card-platform {
+      color: rgba(247, 245, 240, 0.78);
+      border-bottom-color: rgba(247, 245, 240, 0.18);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--green-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .card.featured .card-desc {
+      color: rgba(247, 245, 240, 0.86);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 2rem;
+      font-size: 0.86rem;
+    }
+
+    .feature-list li {
+      padding: 0.42rem 0;
+      padding-left: 1.15rem;
+      position: relative;
+      color: var(--green-primary);
+    }
+
+    .card.featured .feature-list li {
+      color: var(--bg-cream);
+    }
+
+    .feature-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      opacity: 0.6;
+    }
+
+    .price-row {
+      margin-bottom: 1.25rem;
+    }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      opacity: 0.75;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.9rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid var(--green-primary);
+      color: var(--green-primary);
+      background-color: transparent;
+      transition: all 0.22s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--green-primary);
+      color: var(--bg-cream);
+    }
+
+    .card.featured .btn {
+      background-color: var(--bg-cream);
+      color: var(--green-primary);
+      border-color: var(--bg-cream);
+    }
+
+    .card.featured .btn:hover {
+      background-color: transparent;
+      color: var(--bg-cream);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--green-muted);
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-primary);
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 880px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="monogram-wrap" aria-hidden="true">
+        <!-- Split-stem serif TC Monogram -->
+        <svg width="78" height="86" viewBox="0 0 120 132" fill="none" xmlns="http://w3.org">
+          <!-- T Top Bar & Left Serif -->
+          <path d="M18 14H56V110H44V116H76V110H64V14H102L105 30H100C98 22 93 19 84 19H64V110" stroke="#0F3D2E" stroke-width="0"/>
+          <!-- Left Half of Split T -->
+          <path d="M18 14H56V112H44V118H76V112H64V14H102L104 29H99C97 22 92 19 83 19H64" fill="#0F3D2E"/>
+          <path d="M18 14L16 29H21C23 22 28 19 37 19H56V14H18Z" fill="#0F3D2E"/>
+          <!-- Clean Split Stem Center Gap -->
+          <rect x="57.5" y="12" width="5" height="102" fill="#F7F5F0"/>
+          <!-- Intertwined Serif C -->
+          <path d="M88 44C82 36 73 32 61 32C41 32 28 47 28 67C28 87 41 102 61 102C74 102 84 96 90 86L85 83C80 91 72 95 62 95C46 95 36 83 36 67C36 51 46 39 62 39C72 39 79 43 84 51L89 49L88 35H84L88 44Z" fill="#0F3D2E"/>
+        </svg>
+      </div>
+      <h1 class="brand-title">TRADECRAFT</h1>
+      <div class="brand-divider"></div>
+      <p class="brand-subtitle">Disciplined chart reading, live market execution, and structured trader development.</p>
+    </header>
+
+    <main class="cards-grid">
+      <!-- Option 1: Kick Live Stream -->
+      <section class="card">
+        <div>
+          <div class="card-eyebrow">
+            <span>01 / Live Execution</span>
+            <span class="card-tag">Free Access</span>
+          </div>
+          <h2 class="card-title">Daily Live Trading Stream</h2>
+          <p class="card-platform">Platform: Kick (Public Broadcast)</p>
+          <p class="card-desc">Watch real-time market analysis, session preparation, and live trade execution with zero filters.</p>
+          <ul class="feature-list">
+            <li>Live London &amp; New York session breakdowns</li>
+            <li>Real-time liquidity &amp; structure mapping</li>
+            <li>Transparent entries, exits, and risk management</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="price-amount">Free</span>
+            <span class="price-note">Open daily stream on Kick</span>
+          </div>
+          <!-- Replace YOUR_KICK_USERNAME with your actual Kick channel handle -->
+          <a href="https://kick.com" target="_blank" rel="noopener noreferrer" class="btn">Watch Live on Kick</a>
+        </div>
+      </section>
+
+      <!-- Option 2: WhatsApp Community -->
+      <section class="card">
+        <div>
+          <div class="card-eyebrow">
+            <span>02 / Network</span>
+            <span class="card-tag">Free Access</span>
+          </div>
+          <h2 class="card-title">Traders Community</h2>
+          <p class="card-platform">Platform: WhatsApp Community</p>
+          <p class="card-desc">Connect with disciplined traders sharing daily market outlooks, session alerts, and post-trade reviews.</p>
+          <ul class="feature-list">
+            <li>Daily bias updates &amp; pre-session notes</li>
+            <li>Instant notifications before Kick streams go live</li>
+            <li>Structured chart discussions with peers</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="price-amount">Free</span>
+            <span class="price-note">Direct invite link</span>
+          </div>
+          <!-- Replace YOUR_WHATSAPP_COMMUNITY_INVITE with your WhatsApp Community invite URL -->
+          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="btn">Join WhatsApp Community</a>
+        </div>
+      </section>
+
+      <!-- Option 3: Private 1-on-1 Mentorship -->
+      <section class="card featured">
+        <div>
+          <div class="card-eyebrow">
+            <span>03 / Private Foundry</span>
+            <span class="card-tag">3 Months</span>
+          </div>
+          <h2 class="card-title">Private 1-on-1 Mentorship</h2>
+          <p class="card-platform">Platform: WhatsApp Video / Zoom + Private DM</p>
+          <p class="card-desc">Direct, personalized coaching designed to build an independent, repeatable trading process from the ground up.</p>
+          <ul class="feature-list">
+            <li>1-on-1 live chart &amp; trade review sessions</li>
+            <li>Direct private WhatsApp access for feedback</li>
+            <li>Custom risk rules &amp; prop-firm execution plan</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-row">
+            <span class="price-amount">150,000 TZS</span>
+            <span class="price-note">Full 3-month private enrollment</span>
+          </div>
+          <!-- Replace 255700000000 with your actual WhatsApp phone number (country code + number, no +) -->
+          <a href="https://wa.me." target="_blank" rel="noopener noreferrer" class="btn">Apply via WhatsApp</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">TRADECRAFT</div>
+      <p>Educational &amp; analytical content only. Trading financial markets carries substantial risk; past performance does not guarantee future results.</p>
+    </footer>
+  </div>
+
+</body>
+</html>
