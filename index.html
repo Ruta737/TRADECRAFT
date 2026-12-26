@@ -318,8 +318,10 @@
             <span class="price-amount">Free</span>
             <span class="price-note">Open daily stream on Kick</span>
           </div>
-          <!-- Replace YOUR_KICK_USERNAME with your actual Kick channel handle -->
-          <a href="https://kick.com" target="_blank" rel="noopener noreferrer" class="btn">Watch Live on Kick</a>
+          <a id="kick-live-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn">Watch Live on Kick</a>
+          <script>
+            document.getElementById('kick-live-btn').href = 'https://' + 'kick.com' + 'tradecraft737';
+          </script>
         </div>
       </section>
 
