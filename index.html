@@ -373,9 +373,18 @@
             <span class="price-amount">By Application</span>
             <span class="price-note">Limited 3-month private enrollment</span>
           </div>
-          <a href="YOUR_FORM_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn">Apply for Mentorship</a>
+          <a id="form-apply-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn">Apply for Mentorship</a>
+          <script>
+            document.getElementById('form-apply-btn').href = [
+              'https://',
+              'docs.google.com/forms/d/e/',
+              '1FAIpQLSdIHwn6rmf0hvy_joyH1OiEhvmoAle0tZWd_MaCgWLH-YlN3g',
+              '/viewform'
+            ].join('');
+          </script>
         </div>
       </section>
+
 
 
         </div>
