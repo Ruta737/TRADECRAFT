@@ -347,10 +347,13 @@
             <span class="price-amount">Free</span>
             <span class="price-note">Direct invite link</span>
           </div>
-          <!-- Replace YOUR_WHATSAPP_COMMUNITY_INVITE with your WhatsApp Community invite URL -->
-          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="btn">Join WhatsApp Community</a>
+          <a id="wa-comm-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn">Join WhatsApp Community</a>
+          <script>
+            document.getElementById('wa-comm-btn').href = ['https://', 'chat.whatsapp.com/', 'I2QrGnyQSjDDCRCNcAJZhj'].join('');
+          </script>
         </div>
       </section>
+
 
                   <!-- Option 3: Private 1-on-1 Mentorship -->
       <section class="card featured">
